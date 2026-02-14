@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Munyao | Web3 | FinTech | AI | Elite Developer</title>
+    
+    <!-- Critical Preloads -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Space+Grotesk:wght@300;400;500;600;700;800;900&display=swap" as="style">
+    <link rel="preload" href="./assets/hero-bg.jpg" as="image">
+    
+    <!-- SEO & PWA -->
+    <meta name="description" content="John Munyao - Elite Full-Stack Developer specializing in Web3, FinTech, Solana Blockchain, AI Systems, Real-time Trading Platforms. Built ZozaCoin, Muso Election 2026, Machakos 016 Network.">
+    <meta name="keywords" content="Web3, Solana, FinTech, Blockchain, AI, Full-Stack, React, Node.js, Trading, Crypto">
+    <meta name="author" content="John Munyao">
+    <meta name="theme-color" content="#00d4aa">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="John Munyao - Web3 Elite Developer">
+    <meta property="og:description" content="Mastering Web3, FinTech, AI & Real-time Systems">
+    <meta property="og:image" content="./assets/og-image.jpg">
+    <meta property="og:url" content="https://johnmunyao.dev">
+    
+    <!-- Favicon & Manifest -->
+    <link rel="icon" type="image/png" href="./assets/favicon.png">
+    <link rel="manifest" href="./manifest.json">
+    
+    <style>
+        :root {
+            --primary: #00d4aa;
+            --primary-dark: #00b894;
+            --secondary: #fd79a8;
+            --accent: #f39c12;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-dark: rgba(0, 0, 0, 0.3);
+            --gradient-main: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-neon: linear-gradient(45deg, #00d4aa, #fd79a8, #00d4aa);
+            --shadow-neon: 0 0 30px rgba(0, 212, 170, 0.4);
+            --shadow-glow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            backdrop-filter: blur(10px);
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, var(--primary) 20%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            opacity: 0.3;
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            backdrop-filter: blur(20px);
+            background: rgba(10, 10, 10, 0.9);
+            border-bottom: 1px solid rgba(0, 212, 170, 0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-neon);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-neon);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 50%, #fd79a8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.3rem;
+            color: #aaa;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--gradient-main);
+            color: white;
+            box-shadow: var(--shadow-neon);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        /* 3D Floating Cards */
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tech-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-20px) rotateX(10deg) rotateY(10deg);
+            box-shadow: var(--shadow-glow), 0 0 50px rgba(0, 212, 170, 0.3);
+        }
+
+        .tech-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-neon);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Scroll-triggered Animations */
+        .section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-neon);
+            border-radius: 2px;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .project-card:hover::before {
+            left: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-image {
+            height: 250px;
+            background: var(--gradient-main);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.6s ease;
+        }
+
+        .project-card:hover .project-image::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tech-tag {
+            background: rgba(0, 212, 170, 0.2);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: var(--gradient-neon);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 2s ease;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-neon);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border-radius: 16px;
+            transition: background 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(0, 212, 170, 0.1);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-main);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            z-index: 1001;
+            transition: all 0.3s ease;
+            animation: spin 2s infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes spin {
+            0% { box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            100% { box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4); }
+        }
+        .whatsapp-float:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { display: none; }
+            
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: var(--gradient-neon);
+            z-index: 10000;
+            transition: width 0.1s ease;
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal{
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">ZOZABOOI</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content reveal">
+                <h1>John <span style="background: var(--gradient-neon); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Munyao</span></h1>
+                <p class="subtitle">
+                    Elite Full-Stack Developer | Web3 & FinTech Architect<br>
+                    <span style="color: var(--primary);">Solana Blockchain</span> | AI Systems | Real-time Trading Platforms
+                </p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        <span>🚀</span> View Projects
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <span>📞</span> Get In Touch
+                    </a>
+                </div>
+                <div class="tech-stack">
+                    <div class="tech-card reveal">
+                        <div class="tech-icon">⚡</div>
+                        <h3>Web3</h3>
+                        <p>Solana, Smart Contracts</p>
+                    </div>
+                    <div class="tech-card reveal">
+                        <div class="tech-icon">💰</div>
+                        <h3>FinTech</h3>
+                        <p>Trading Platforms</p>
+                    </div>
+                    <div class="tech-card reveal">
+                        <div class="tech-icon">🤖</div>
+                        <h3>AI/ML</h3>
+                        <p>Real-time Systems</p>
+                    </div>
+                    <div class="tech-card reveal">
+                        <div class="tech-icon">⚙️</div>
+                        <h3>Full-Stack</h3>
+                        <p>End-to-End Solutions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2 class="section-title reveal">About Me</h2>
+        <div class="reveal" style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <p style="font-size: 1.2rem; color: #aaa; line-height: 1.8;">
+                I'm <strong>John Munyao</strong>, a visionary Full-Stack Developer specializing in 
+                <strong>Web3, FinTech, and AI-driven systems</strong>. I architect scalable platforms 
+                that power the future of decentralized finance and real-time trading.
+            </p>
+            <br>
+            <p style="font-size: 1.2rem; color: #aaa;">
+                Mastered <strong>Solana Blockchain</strong>, built production-grade crypto exchanges, 
+                election voting systems, and networking hubs used by thousands.
+            </p>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section" style="background: rgba(0, 0, 0, 0.3);">
+        <h2 class="section-title reveal">Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card reveal">
+                <div class="project-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                <div class="project-content">
+                    <h3 class="project-title">ZozaCoin / Zoza Invests</h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">Solana</span>
+                        <span class="tech-tag">Web3</span>
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Node.js</span>
+                    </div>
+                    <p style="color: #aaa; margin-bottom: 1.5rem;">
+                        Decentralized investment platform with real-time trading and wallet integration.
+                    </p>
+                    <a href="https://v0-zoza-invests-clone.vercel.app/" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        Live Demo →
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+                <div class="project-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                <div class="project-content">
+                    <h3 class="project-title">Muso Election 2026</h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">Real-time</span>
+                        <span class="tech-tag">Voting</span>
+                        <span class="tech-tag">WebSockets</span>
+                        <span class="tech-tag">React</span>
+                    </div>
+                    <p style="color: #aaa; margin-bottom: 1.5rem;">
+                        Secure, real-time election voting platform with live results dashboard.
+                    </p>
+                    <a href="https://muso-election2026.vercel.app/" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        Live Demo →
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+                <div class="project-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                <div class="project-content">
+                    <h3 class="project-title">Machakos 016 Network</h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">Networking</span>
+                        <span class="tech-tag">Social</span>
+                        <span class="tech-tag">Full-Stack</span>
+                        <span class="tech-tag">MongoDB</span>
+                    </div>
+                    <p style="color: #aaa; margin-bottom: 1.5rem;">
+                        Professional networking platform connecting innovators and entrepreneurs.
+                    </p>
+                    <a href="https://v0-machakos-website.vercel.app/" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        Live Demo →
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+                <div class="project-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+                <div class="project-content">
+                    <h3 class="project-title">Zozabooi Platform</h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">Portfolio</span>
+                        <span class="tech-tag">Web3</span>
+                        <span class="tech-tag">Animations</span>
+                        <span class="tech-tag">PWA</span>
+                    </div>
+                    <p style="color: #aaa; margin-bottom: 1.5rem;">
+                        Next-generation developer portfolio with Web3 wallet integration.
+                    </p>
+                    <a href="https://v0-new-project-zklejr32zlt.vercel.app/" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        Live Demo →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <h2 class="section-title reveal">Technical Expertise</h2>
+        <div class="skills-grid">
+            <div class="skill-item reveal">
+                <h3>Solana Blockchain</h3>
+                <div class="skill-bar"><div class="skill-progress" data-width="98%"></div></div>
+            </div>
+            <div class="skill-item reveal">
+                <h3>React / Next.js</h3>
+                <div class="skill-bar"><div class="skill-progress" data-width="95%"></div></div>
+            </div>
+            <div class="skill-item reveal">
+                <h3>Node.js / Express</h3>
+                <div class="skill-bar"><div class="skill-progress" data-width="92%"></div></div>
+            </div>
+            <div class="skill-item reveal">
+                <h3>Real-time Systems</h3>
+                <div class="skill-bar"><div class="skill-progress" data-width="97%"></div></div>
+            </div>
+            <div class="skill-item reveal">
+                <h3>AI/ML Integration</h3>
+                <div class="skill-bar"><div class="skill-progress" data-width="89%"></div></div>
+            </div>
+            <div class="skill-item reveal">
+                <h3>FinTech Platforms</h3>
+                <div class="skill-bar"><div class="skill-progress" data-width="96%"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section" style="background: rgba(0, 0, 0, 0.3);">
+        <h2 class="section-title reveal">Let's Build the Future</h2>
+        <div class="contact-grid">
+            <div class="reveal">
+                <h3 style="font-size: 2rem; margin-bottom: 2rem; color: white;">Get In Touch</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div>
+                        <h4>Email</h4>
+                        <a href="mailto:Munyao063@gmail.com" style="color: #aaa; text-decoration: none;">Munyao063@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div>
+                        <h4>Phone</h4>
+                        <a href="tel:+254799008884" style="color: #aaa; text-decoration: none;">+254 799 008 884</a>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal">
+                <h3 style="font-size: 2rem; margin-bottom: 2rem; color: white;">Ready to Collaborate?</h3>
+                <p style="color: #aaa; margin-bottom: 2rem;">
+                    Whether it's Web3 innovation, FinTech platforms, or AI systems - 
+                    let's create something extraordinary together.
+                </p>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="https://wa.me/254799008884?text=Hi%20John!%20Loved%20your%20portfolio.%20Let's%20talk%20about..." class="btn btn-primary">
+                        💬 WhatsApp
+                    </a>
+                    <a href="mailto:Munyao063@gmail.com?subject=Collaboration%20Opportunity" class="btn btn-secondary">
+                        ✉️ Email Me
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/254799008884?text=Hi%20John!%20Saw%20your%20amazing%20portfolio." class="whatsapp-float" target="_blank">
+    
+
+        <span style="color: white; font-size: 1.5rem;">💬</span>
+
+    </a>
+    <script>
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        const cursorFollower = document.getElementById('cursorFollower');
+        let mouseX = 0, mouseY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            cursor.style.left = mouseX + 'px';
+            cursor.style.top = mouseY + 'px';
+            
+            cursorFollower.style.left = mouseX + 15 + 'px';
+            cursorFollower.style.top = mouseY + 15 + 'px';
+        });
+
+        // Particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(10, 10, 10, 0.95)';
+                navbar.style.backdropFilter = 'blur(30px)';
+            } else {
+                navbar.style.background = 'rgba(10, 10, 10, 0.9)';
+                navbar.style.backdropFilter = 'blur(20px)';
+            }
+
+            // Scroll Progress
+            const scrollProgress = document.getElementById('scrollProgress');
+            const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            scrollProgress.style.width = scrolled + '%';
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all reveal elements
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Skills Progress Bars
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progress = entry.target.querySelector('.skill-progress');
+                    const width = progress.dataset.width;
+                    progress.style.width = width;
+                }
+            });
+        });
+
+        document.querySelectorAll('.skill-progress').forEach(el => skillObserver.observe(el.parentElement));
+
+        // Smooth Scroll for Nav Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Initialize
+        createParticles();
+        observer.observe(document.querySelector('.hero-content'));
+
+        // PWA Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js');
+        }
+    </script>
+</body>
+</html>
